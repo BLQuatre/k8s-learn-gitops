@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: site
+  namespace: argocd
+spec:
+  project: site
+  source:
+    repoURL: https://github.com/BLQuatre/k8s-learn-gitops.git
+    targetRevision: main
+    path: site
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: site
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

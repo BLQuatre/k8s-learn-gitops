@@ -1,0 +1,15 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: site
+  namespace: argocd
+spec:
+  description: Blue/green demo site
+  sourceRepos:
+    - https://github.com/BLQuatre/k8s-learn-gitops.git
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: site
+  clusterResourceWhitelist:
+    - group: ''
+      kind: Namespace
