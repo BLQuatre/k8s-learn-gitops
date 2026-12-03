@@ -7,7 +7,7 @@ metadata:
 spec:
   selector:
     app: site
-    version: green
+    version: blue
   ports:
     - name: http
       port: 80
